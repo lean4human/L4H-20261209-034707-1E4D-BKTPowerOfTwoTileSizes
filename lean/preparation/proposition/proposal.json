@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $n$, let $P_n=\\{1,2,4,\\ldots,2^n\\}$.",
+      "id": "bounded-powers",
+      "lean_fragment": "(∀ s ∈ S, ∃ i : ℕ, i ≤ n ∧ s = (2 : ℤ) ^ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, every $x\\in\\mathbb{Z}$ has exactly one representation $x=s+t$ with $s\\in S$ and $t\\in T$.",
+      "id": "integer-translational-tiling",
+      "lean_fragment": "∃ T : Set ℤ, ∀ x : ℤ, ∃ s : ℤ, (s ∈ S ∧ x - s ∈ T) ∧\n    ∀ u : ℤ, (u ∈ S ∧ x - u ∈ T) → u = s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $S\\subseteq P_n$ tiles $\\mathbb{Z}$ by translation, must $|S|$ equal $1$ or $2$?",
+      "id": "one-or-two",
+      "lean_fragment": "BKTPowerOfTwo.Tiles S → S.card = 1 ∨ S.card = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-21ccccb75f6af1bd12ea7bc4c8dd189811470ce4",
+  "reading": {
+    "en": {
+      "contribution": "The second sentence of Question 9 asks whether every translational tile in the initial segment of powers of two has one or two points. The first sentence asks for the number of such tiles at each cutoff.",
+      "credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik posed the question in arXiv:2303.07956v1 (14 March 2023), Question 13, p. 4. It appears as Question 9, p. 6, in arXiv:2303.07956v2 and in the journal edition (DOI 10.37236/14513). The three-point refutation is credited to the fixed TrureTuring declaration PowerOfTwoTile.result.",
+      "motivation": "The authors study the structure of sets that tile the integer lattice by translations. This question tests whether the geometric spacing of powers of two restricts the cardinality of a tile of the integers.",
+      "statement": "For every nonnegative integer $n$, let $P_n=\\{1,2,4,\\ldots,2^n\\}$. If $S\\subseteq P_n$ tiles $\\mathbb{Z}$ by translation, must $|S|$ equal $1$ or $2$?",
+      "title": "Benjamini–Kozma–Tzalik Question 9 on the sizes of tiles among powers of two"
+    },
+    "zh": {
+      "contribution": "问题 9 的第二句询问二的幂的任意初段中，平移铺块是否必为单点集或两点集。第一句询问各截断下这类铺块的数量。",
+      "credit": "Itai Benjamini、Gady Kozma 和 Elad Tzalik 在 2023 年 3 月 14 日公开的 arXiv:2303.07956v1 第 4 页以问题 13 提出本问。v2 和期刊版（DOI 10.37236/14513）均将其列为第 6 页的问题 9。三点反例的形式化证明见 TrureTuring 的固定声明 PowerOfTwoTile.result。",
+      "motivation": "作者研究能以平移铺砌整数格的集合。本问考察二的幂之间的几何间距会怎样限制整数平移铺块的基数。",
+      "statement": "对任意非负整数 $n$，设 $P_n=\\{1,2,4,\\ldots,2^n\\}$。若 $S\\subseteq P_n$ 能通过平移铺满 $\\mathbb{Z}$，其基数 $|S|$ 是否必为 $1$ 或 $2$？",
+      "title": "Benjamini–Kozma–Tzalik 问题 9 中二的幂集内平移铺块的基数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-034707-1E4D-BKTPowerOfTwoTileSizes",
+  "review_scope": {
+    "boundary_cases": "Exponent 0 contributes the integer 1. At cutoff 0 the ambient set is {1}. T may include negative translations. The tiling premise forces S to be nonempty.",
+    "correspondence": {
+      "conclusion": "The affirmative answer asserts that the cardinality of each such S is 1 or 2.",
+      "correspondence": "The published Lean file binds n : ℕ and S : Finset ℤ. Bounded exponents implement membership in the finite ambient set. The existential set T is shared by all x, and the two constraints on s and u give existence and uniqueness of the tile point for each x. S.card counts the distinct elements of S.",
+      "definitions": "An integer translational tile S admits a set T of integer translations whose translates of S partition ℤ. For each x, the tile element s determines the translation t=x−s, and the translation conversely determines s=x−t.",
+      "hypotheses": "Universally quantify over each natural cutoff n and each subset S of the powers of two from exponent 0 through n. Assume that S tiles all of ℤ by translation.",
+      "reviewer": "site-review-oh5xvjaH8BmZsFRPWOLGQEQhgPhwHUas_0_4DFVo-24",
+      "scope": "This formalizes the affirmative proposition asked in the second sentence of Question 9. Its first sentence asks a separate counting question. Footnote 3 treats an enlarged ambient set containing 0.",
+      "source_statement": "arXiv:2303.07956v2, Section 3, Question 9, p. 6, second sentence. Section 1, p. 1 defines tiling by disjoint translates. The same question is v1 Question 13, p. 4, and journal Question 9, p. 6."
+    },
+    "dependencies": "The source definition is in Section 1. Lean uses Mathlib finite set cardinality, integer powers and ordinary sets.",
+    "domains": "Natural cutoffs and exponents, finite sets of integers for S, arbitrary sets of integers for T, and all integers as covered points.",
+    "nonvacuity": "The singleton {1} tiles at every cutoff by all integer shifts. The three-point tile {1,4,16} at cutoff 4 makes the general size implication false.",
+    "preparer": "site-publication-21ccccb75f6af1bd12ea7bc4c8dd189811470ce4",
+    "reviewer": "site-review-oh5xvjaH8BmZsFRPWOLGQEQhgPhwHUas_0_4DFVo-24",
+    "source_sha256": "eba3b8d216dca4cef096b09312a386545dccb19d7fc067d564e41f615a484dd7",
+    "target_digest": "d75d6f8c5f801a2a04cd6feb2c3b4c4932467c2464739b253e052541af66bb82"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Itai Benjamini",
+      "Gady Kozma",
+      "Elad Tzalik"
+    ],
+    "locator": "arXiv:2303.07956v2, Section 3, p. 6, Question 9, second sentence and footnote 3. Definition in Section 1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik posed the size question in the second sentence of Question 9. Their footnote 3 gives a construction in the ambient set with zero adjoined. TrureTuring records a Lean refutation of the original size restriction using $S=\\{1,4,16\\}$ and $T=\\{0,1,2\\}+9\\mathbb{Z}$.",
+    "revision": "21ccccb75f6af1bd12ea7bc4c8dd189811470ce4",
+    "sha256": "eba3b8d216dca4cef096b09312a386545dccb19d7fc067d564e41f615a484dd7"
+  },
+  "source_digest": "eba3b8d216dca4cef096b09312a386545dccb19d7fc067d564e41f615a484dd7",
+  "sources": {
+    "README.md": {
+      "sha256": "eba3b8d216dca4cef096b09312a386545dccb19d7fc067d564e41f615a484dd7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Card\nimport Mathlib.Data.Set.Basic\n\n/-- Each integer lies in exactly one translate of the finite set S by T. -/\ndef BKTPowerOfTwo.Tiles (S : Finset ℤ) : Prop :=\n  ∃ T : Set ℤ, ∀ x : ℤ, ∃ s : ℤ, (s ∈ S ∧ x - s ∈ T) ∧\n    ∀ u : ℤ, (u ∈ S ∧ x - u ∈ T) → u = s\n\n/-- Benjamini–Kozma–Tzalik, arXiv:2303.07956v2, Question 9, second clause. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (S : Finset ℤ),\n    (∀ s ∈ S, ∃ i : ℕ, i ≤ n ∧ s = (2 : ℤ) ^ i) →\n    BKTPowerOfTwo.Tiles S → S.card = 1 ∨ S.card = 2\n",
+    "state": "preparing",
+    "target_digest": "d75d6f8c5f801a2a04cd6feb2c3b4c4932467c2464739b253e052541af66bb82"
+  },
+  "target_id": "proposition"
+}
