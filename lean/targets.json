@@ -24,6 +24,30 @@
           "value": "本题考察铺块中各点均为二的幂时，能否用含三个或更多点的铺块平移铺满整数，从而检验这种几何间距对铺块基数的限制。"
         }
       },
+      "review": {
+        "boundary_cases": "Exponent 0 contributes the integer 1. At cutoff 0 the ambient set is {1}. T may include negative translations. The tiling premise forces S to be nonempty.",
+        "correspondence": {
+          "conclusion": "The affirmative answer asserts that the cardinality of each such S is 1 or 2.",
+          "correspondence": "The published Lean file binds n : ℕ and S : Finset ℤ. Bounded exponents implement membership in the finite ambient set. The existential set T is shared by all x, and the two constraints on s and u give existence and uniqueness of the tile point for each x. S.card counts the distinct elements of S.",
+          "definitions": "An integer translational tile S admits a set T of integer translations whose translates of S partition ℤ. For each x, the tile element s determines the translation t=x−s, and the translation conversely determines s=x−t.",
+          "hypotheses": "Universally quantify over each natural cutoff n and each subset S of the powers of two from exponent 0 through n. Assume that S tiles all of ℤ by translation.",
+          "reviewer": "site-review-oh5xvjaH8BmZsFRPWOLGQEQhgPhwHUas_0_4DFVo-24",
+          "scope": "This formalizes the affirmative proposition asked in the second sentence of Question 9. Its first sentence asks a separate counting question. Footnote 3 treats an enlarged ambient set containing 0.",
+          "source_statement": "arXiv:2303.07956v2, Section 3, Question 9, p. 6, second sentence. Section 1, p. 1 defines tiling by disjoint translates. The same question is v1 Question 13, p. 4, and journal Question 9, p. 6."
+        },
+        "dependencies": "The source definition is in Section 1. Lean uses Mathlib finite set cardinality, integer powers and ordinary sets.",
+        "domains": "Natural cutoffs and exponents, finite sets of integers for S, arbitrary sets of integers for T, and all integers as covered points.",
+        "evidence": {
+          "audit_sha256": "e466347a4525f62581ffcd243e0b8a95dda5a0b4182f1196fdf667ebde0da2e4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "10536dce6e28fb4b558d84d115d3ff378cb934cdf6de030fc4c8a00184002942"
+        },
+        "nonvacuity": "The singleton {1} tiles at every cutoff by all integer shifts. The three-point tile {1,4,16} at cutoff 4 makes the general size implication false.",
+        "preparer": "site-publication-21ccccb75f6af1bd12ea7bc4c8dd189811470ce4",
+        "reviewer": "site-review-oh5xvjaH8BmZsFRPWOLGQEQhgPhwHUas_0_4DFVo-24",
+        "source_sha256": "eba3b8d216dca4cef096b09312a386545dccb19d7fc067d564e41f615a484dd7",
+        "target_digest": "d75d6f8c5f801a2a04cd6feb2c3b4c4932467c2464739b253e052541af66bb82"
+      },
       "source": {
         "authors": [
           "Itai Benjamini",
@@ -36,7 +60,7 @@
         "revision": "21ccccb75f6af1bd12ea7bc4c8dd189811470ce4",
         "sha256": "eba3b8d216dca4cef096b09312a386545dccb19d7fc067d564e41f615a484dd7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d75d6f8c5f801a2a04cd6feb2c3b4c4932467c2464739b253e052541af66bb82"
     }
   }
