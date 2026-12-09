@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-034707-1E4D-BKTPowerOfTwoTileSizes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $n$, let $P_n=\\{1,2,4,\\ldots,2^n\\}$. If $S\\subseteq P_n$ tiles $\\mathbb{Z}$ by translation, must $|S|$ equal $1$ or $2$?",
+          "title": "Benjamini–Kozma–Tzalik Question 9 on the sizes of tiles among powers of two",
+          "value": "The question asks whether disjoint translational tilings of the integers can use three or more tile points when every tile point is a power of two. It isolates the effect of geometric spacing on tile cardinality."
+        },
+        "zh": {
+          "statement": "对任意非负整数 $n$，设 $P_n=\\{1,2,4,\\ldots,2^n\\}$。若 $S\\subseteq P_n$ 能通过平移铺满 $\\mathbb{Z}$，其基数 $|S|$ 是否必为 $1$ 或 $2$？",
+          "title": "Benjamini–Kozma–Tzalik 问题 9 中二的幂集内平移铺块的基数",
+          "value": "本题考察铺块中各点均为二的幂时，能否用含三个或更多点的铺块平移铺满整数，从而检验这种几何间距对铺块基数的限制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Itai Benjamini",
+          "Gady Kozma",
+          "Elad Tzalik"
+        ],
+        "locator": "arXiv:2303.07956v2, Section 3, p. 6, Question 9, second sentence and footnote 3. Definition in Section 1, p. 1.",
+        "path": "README.md",
+        "prior_credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik posed the size question in the second sentence of Question 9. Their footnote 3 gives a construction in the ambient set with zero adjoined. TrureTuring records a Lean refutation of the original size restriction using $S=\\{1,4,16\\}$ and $T=\\{0,1,2\\}+9\\mathbb{Z}$.",
+        "revision": "21ccccb75f6af1bd12ea7bc4c8dd189811470ce4",
+        "sha256": "eba3b8d216dca4cef096b09312a386545dccb19d7fc067d564e41f615a484dd7"
+      },
+      "state": "preparing",
+      "target_digest": "d75d6f8c5f801a2a04cd6feb2c3b4c4932467c2464739b253e052541af66bb82"
+    }
+  }
 }
