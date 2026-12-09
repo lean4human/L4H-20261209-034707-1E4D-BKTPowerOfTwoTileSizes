@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bounds include 0 and n. The value at exponent 0 is 1, and there is no exponent giving the integer 0.",
+      "clause": "bounded-powers",
+      "conclusion": "The membership condition restricts the tile candidates in the universal implication.",
+      "definitions": "Membership in the ambient set {1,2,4,…,2^n} means precisely having the displayed bounded-power representation.",
+      "dependencies": "Uses ℕ, ℤ, Finset membership and integer powers.",
+      "hypotheses": "S is a subset of that ambient set. Since it is finite, Finset ℤ represents every admissible S.",
+      "nonvacuity": "S={1} is contained in every admissible ambient set.",
+      "quantifiers": "For every n : ℕ, every S : Finset ℤ, and every s in S, there must exist a natural i at most n with s=2^i.",
+      "scope_and_credit": "The powers are specified by the first sentence of Question 9 and carried into the second sentence by 'such tiles'. Footnote 3 states separately the convention with zero adjoined.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking x=0 forces S to be nonempty, and the quantifier covers negative as well as positive integers.",
+      "clause": "integer-translational-tiling",
+      "conclusion": "The Lean predicate is equivalent to partitioning ℤ by disjoint translates of S.",
+      "definitions": "Existence of s gives coverage by S+(x−s). Uniqueness of s gives uniqueness of the shift since the shift is x−s. Conversely, a unique shift containing x determines a unique tile point.",
+      "dependencies": "Uses arbitrary sets of integers, finite tile sets, and integer subtraction.",
+      "hypotheses": "Shifts and covered points are integers. The translation set can be infinite and may contain negative integers.",
+      "nonvacuity": "With S={1} and T=ℤ each x is represented by 1+(x−1).",
+      "quantifiers": "There exists one T : Set ℤ, and for each x : ℤ there is precisely one s : ℤ in S with x−s in T.",
+      "scope_and_credit": "This is the disjoint-union definition given by the three authors in Section 1, p. 1, specialized to dimension one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff 0, any tiling S must be the singleton {1}. The full domain includes cutoff 4, where a three-point witness exists.",
+      "clause": "one-or-two",
+      "conclusion": "The exact affirmative answer is S.card=1 or S.card=2. Negating the universal implication is the negative answer.",
+      "definitions": "Finset.card is the number of distinct tile points.",
+      "dependencies": "Uses the bounded powers premise, the tiling predicate and finite set cardinality.",
+      "hypotheses": "The finite set S lies in the prescribed powers and tiles all integers.",
+      "nonvacuity": "Singletons and pairs both occur as tiles. At n=4, S={1,4,16} tiles with translations of residues 0,1,2 modulo 9.",
+      "quantifiers": "The disjunction must hold for every admissible n and S satisfying the bounded powers and tiling premises.",
+      "scope_and_credit": "This is the second sentence of v2 Question 9 and v1 Question 13. The separate first sentence counts tiles. The three authors posed the question and TrureTuring supplies the subsequent formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "10536dce6e28fb4b558d84d115d3ff378cb934cdf6de030fc4c8a00184002942",
+  "repository": "lean4human/L4H-20261209-034707-1E4D-BKTPowerOfTwoTileSizes",
+  "reviewer_operation": "site-review-oh5xvjaH8BmZsFRPWOLGQEQhgPhwHUas_0_4DFVo-24",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript, the Chinese publication text and the registered Lean target express the same affirmative proposition as the second sentence of Question 9 in arXiv:2303.07956v2. All exponents from 0 through the inclusive cutoff are available. The source definition in Section 1 is equivalent to the unique tile-point predicate because, at a fixed x, the equations t=x−s and s=x−t give inverse assignments. The footnote construction adjoins 0. The same authors asked the same two questions in the earlier v1 at Question 13. The exact counting clause is recorded under its own Lean4Human number.",
+  "source_digest": "eba3b8d216dca4cef096b09312a386545dccb19d7fc067d564e41f615a484dd7",
+  "target_id": "proposition"
+}
